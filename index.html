@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端开发者 | 个人介绍</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 背景元素 -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-text">DEV</span>
+                <span class="logo-dot"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">关于我</a></li>
+                <li><a href="#skills" class="nav-link">技能</a></li>
+                <li><a href="#projects" class="nav-link">项目</a></li>
+                <li><a href="#contact" class="nav-link">联系</a></li>
+            </ul>
+        </nav>
+
+        <!-- 头部区域 -->
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-name">张明</span>
+                    <span class="title-role">前端开发者</span>
+                </h1>
+                <p class="hero-subtitle">专注于创造优雅、高效的用户体验，用代码构建数字世界的桥梁</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">联系我</a>
+                    <a href="#projects" class="btn btn-secondary">查看项目</a>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="window-title">portfolio.js</span>
+                    </div>
+                    <div class="window-content">
+                        <pre><code class="language-javascript">const developer = {
+  name: "张明",
+  role: "前端开发者",
+  skills: ["React", "Vue", "TypeScript"],
+  passion: "构建美观实用的界面"
+};
+
+console.log(`欢迎来到${developer.name}的空间`);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 关于我部分 -->
+        <section id="about" class="section about-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="title-number">01.</span> 关于我</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>热爱前端技术的创造者</h3>
+                    <p>我是一名专注于现代前端开发的技术爱好者，拥有5年Web开发经验。我相信优秀的设计和出色的代码同样重要，致力于在美观和功能之间找到完美平衡。</p>
+                    <p>我的工作涵盖从响应式网页设计到复杂单页应用（SPA）的开发，擅长使用React、Vue.js等现代框架，并注重代码质量、性能优化和用户体验。</p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>北京，中国</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>计算机科学学士</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>5年开发经验</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-frame">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-circle"></i>
+                            <p>个人头像</p>
+                        </div>
+                        <div class="frame-border"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能部分 -->
+        <section id="skills" class="section skills-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="title-number">02.</span> 技术栈</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 class="skill-title">前端基础</h3>
+                    <p class="skill-desc">HTML5, CSS3, JavaScript (ES6+)</p>
+                    <div class="skill-level">
+                        <div class="level-bar" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3 class="skill-title">前端框架</h3>
+                    <p class="skill-desc">React, Vue.js, Next.js</p>
+                    <div class="skill-level">
+                        <div class="level-bar" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-title">开发工具</h3>
+                    <p class="skill-desc">Git, Webpack, VS Code, Figma</p>
+                    <div class="skill-level">
+                        <div class="level-bar" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="skill-title">响应式设计</h3>
+                    <p class="skill-desc">移动优先，跨设备兼容</p>
+                    <div class="skill-level">
+                        <div class="level-bar" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目展示 -->
+        <section id="projects" class="section projects-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="title-number">03.</span> 精选项目</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="image-overlay"></div>
+                        <div class="project-tag">React</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">电商管理系统</h3>
+                        <p class="project-desc">基于React和Node.js的全功能电商后台管理系统，包含商品管理、订单处理和数据分析模块。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Redux</span>
+                            <span class="tech-tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="image-overlay"></div>
+                        <div class="project-tag">Vue</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">数据可视化平台</h3>
+                        <p class="project-desc">使用Vue和D3.js构建的数据可视化仪表板，支持实时数据更新和自定义图表配置。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="image-overlay"></div>
+                        <div class="project-tag">全栈</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">团队协作工具</h3>
+                        <p class="project-desc">全栈团队协作应用，支持实时聊天、任务分配和文档共享，采用WebSocket技术。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式（包含二维码区域） -->
+        <section id="contact" class="section contact-section">
+            <div class="section-header">
+                <h2 class="section-title"><span class="title-number">04.</span> 联系我</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>保持联系</h3>
+                    <p>如果您有项目合作、工作机会或技术交流的想法，欢迎随时联系我。</p>
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>邮箱</h4>
+                                <p>zhangming.dev@example.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>电话</h4>
+                                <p>+86 138 0000 0000</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <div>
+                                <h4>GitHub</h4>
+                                <p>github.com/zhangming-dev</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="qr-section">
+                    <h3>扫描二维码</h3>
+                    <p>微信扫码添加好友，或关注我的技术公众号</p>
+                    <div class="qr-container">
+                        <div class="qr-card">
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>微信二维码</p>
+                            </div>
+                            <div class="qr-border"></div>
+                            <p class="qr-label">个人微信</p>
+                        </div>
+                        <div class="qr-card">
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>公众号二维码</p>
+                            </div>
+                            <div class="qr-border"></div>
+                            <p class="qr-label">技术公众号</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">DEV</span>
+                    <span class="logo-dot"></span>
+                </div>
+                <p class="footer-text">用代码创造价值，用技术连接世界</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-codepen"></i></a>
+                </div>
+                <p class="footer-copyright">© 2023 张明. 保留所有权利.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>
