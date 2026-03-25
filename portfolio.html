@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集 | 前端开发者张明</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 作品集页面特定样式 */
+        .portfolio-hero {
+            text-align: center;
+            padding: var(--space-xl) 0;
+            margin-bottom: var(--space-lg);
+        }
+
+        .portfolio-hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--space-sm);
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .portfolio-hero p {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            background-color: var(--color-card);
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            background-color: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            font-family: var(--font-primary);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: rgba(0, 212, 255, 0.1);
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .portfolio-item {
+            background-color: var(--color-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-medium);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-accent);
+            box-shadow: var(--neon-glow-light);
+        }
+
+        .portfolio-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder-portfolio {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #00d4ff, #64ffda);
+        }
+
+        .portfolio-tag {
+            position: absolute;
+            top: var(--space-sm);
+            right: var(--space-sm);
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .portfolio-content {
+            padding: var(--space-md);
+        }
+
+        .portfolio-title {
+            font-size: 1.5rem;
+            color: var(--color-text);
+            margin-bottom: var(--space-sm);
+        }
+
+        .portfolio-desc {
+            color: var(--color-text-light);
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+        }
+
+        .portfolio-features {
+            margin-bottom: var(--space-md);
+        }
+
+        .portfolio-features h4 {
+            color: var(--color-text);
+            margin-bottom: var(--space-sm);
+            font-size: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .feature-list li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+        }
+
+        .portfolio-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .tech-tag-portfolio {
+            background-color: rgba(0, 212, 255, 0.1);
+            color: var(--color-accent-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+
+        .portfolio-links {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .portfolio-link {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem;
+            background-color: rgba(0, 212, 255, 0.1);
+            color: var(--color-accent);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition-medium);
+        }
+
+        .portfolio-link:hover {
+            background-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .back-to-home {
+            text-align: center;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--color-accent);
+            border-radius: 4px;
+            transition: var(--transition-medium);
+        }
+
+        .back-link:hover {
+            background-color: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-filter {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: var(--space-sm);
+            }
+
+            .filter-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景元素 -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-text">DEV</span>
+                <span class="logo-dot"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="index.html#about" class="nav-link">关于我</a></li>
+                <li><a href="index.html#skills" class="nav-link">技能</a></li>
+                <li><a href="index.html#projects" class="nav-link">项目</a></li>
+                <li><a href="portfolio.html" class="nav-link active">作品集</a></li>
+                <li><a href="index.html#contact" class="nav-link">联系</a></li>
+            </ul>
+        </nav>
+
+        <!-- 作品集头部 -->
+        <header class="portfolio-hero">
+            <h1>我的作品集</h1>
+            <p>这里展示了我过去几年完成的主要项目，涵盖前端开发、全栈应用、数据可视化等多个领域。</p>
+        </header>
+
+        <!-- 项目过滤 -->
+        <div class="portfolio-filter">
+            <button class="filter-btn active" data-filter="all">全部项目</button>
+            <button class="filter-btn" data-filter="react">React</button>
+            <button class="filter-btn" data-filter="vue">Vue.js</button>
+            <button class="filter-btn" data-filter="fullstack">全栈</button>
+            <button class="filter-btn" data-filter="mobile">移动端</button>
+            <button class="filter-btn" data-filter="data">数据可视化</button>
+        </div>
+
+        <!-- 作品集网格 -->
+        <div class="portfolio-grid">
+            <!-- 项目1 -->
+            <div class="portfolio-item" data-category="react fullstack">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>电商平台</p>
+                    </div>
+                    <span class="portfolio-tag">React + Node.js</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">全功能电商平台</h3>
+                    <p class="portfolio-desc">一个完整的B2C电商平台，包含商品展示、购物车、支付集成、订单管理和后台管理系统。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>用户认证与权限管理</li>
+                            <li>商品搜索与筛选</li>
+                            <li>购物车与订单流程</li>
+                            <li>支付宝/微信支付集成</li>
+                            <li>实时库存管理</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">React</span>
+                        <span class="tech-tag-portfolio">Redux</span>
+                        <span class="tech-tag-portfolio">Node.js</span>
+                        <span class="tech-tag-portfolio">MongoDB</span>
+                        <span class="tech-tag-portfolio">Stripe API</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>在线演示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目2 -->
+            <div class="portfolio-item" data-category="vue data">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-chart-line"></i>
+                        <p>数据可视化</p>
+                    </div>
+                    <span class="portfolio-tag">Vue + D3.js</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">实时数据可视化平台</h3>
+                    <p class="portfolio-desc">企业级数据可视化仪表板，支持多种图表类型、实时数据更新和自定义报表生成。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>实时数据流处理</li>
+                            <li>自定义图表配置</li>
+                            <li>数据导出与分享</li>
+                            <li>多数据源连接</li>
+                            <li>响应式设计</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">Vue.js</span>
+                        <span class="tech-tag-portfolio">Vuex</span>
+                        <span class="tech-tag-portfolio">D3.js</span>
+                        <span class="tech-tag-portfolio">WebSocket</span>
+                        <span class="tech-tag-portfolio">TypeScript</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>在线演示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目3 -->
+            <div class="portfolio-item" data-category="react mobile">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>移动应用</p>
+                    </div>
+                    <span class="portfolio-tag">React Native</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">健身跟踪应用</h3>
+                    <p class="portfolio-desc">跨平台健身应用，提供个性化训练计划、进度跟踪、营养管理和社交功能。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>个性化训练计划</li>
+                            <li>健身数据跟踪</li>
+                            <li>营养计算器</li>
+                            <li>社交分享功能</li>
+                            <li>离线模式支持</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">React Native</span>
+                        <span class="tech-tag-portfolio">Expo</span>
+                        <span class="tech-tag-portfolio">Firebase</span>
+                        <span class="tech-tag-portfolio">Redux</span>
+                        <span class="tech-tag-portfolio">GraphQL</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-app-store"></i>
+                            <span>App Store</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目4 -->
+            <div class="portfolio-item" data-category="fullstack">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-comments"></i>
+                        <p>协作工具</p>
+                    </div>
+                    <span class="portfolio-tag">MERN Stack</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">团队协作平台</h3>
+                    <p class="portfolio-desc">企业级团队协作工具，支持实时聊天、任务管理、文件共享和视频会议。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>实时聊天与通知</li>
+                            <li>任务看板与分配</li>
+                            <li>文件上传与共享</li>
+                            <li>视频会议集成</li>
+                            <li>项目时间线</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">React</span>
+                        <span class="tech-tag-portfolio">Express</span>
+                        <span class="tech-tag-portfolio">MongoDB</span>
+                        <span class="tech-tag-portfolio">Socket.io</span>
+                        <span class="tech-tag-portfolio">JWT</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>在线演示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目5 -->
+            <div class="portfolio-item" data-category="vue">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-book"></i>
+                        <p>学习平台</p>
+                    </div>
+                    <span class="portfolio-tag">Vue + Nuxt.js</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">在线学习平台</h3>
+                    <p class="portfolio-desc">互动式在线学习平台，提供课程管理、进度跟踪、测验系统和学习社区。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>课程视频播放</li>
+                            <li>互动式测验</li>
+                            <li>学习进度跟踪</li>
+                            <li>讨论区与问答</li>
+                            <li>证书生成</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">Vue.js</span>
+                        <span class="tech-tag-portfolio">Nuxt.js</span>
+                        <span class="tech-tag-portfolio">Node.js</span>
+                        <span class="tech-tag-portfolio">PostgreSQL</span>
+                        <span class="tech-tag-portfolio">AWS S3</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>在线演示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目6 -->
+            <div class="portfolio-item" data-category="react data">
+                <div class="portfolio-image">
+                    <div class="image-placeholder-portfolio">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>地图应用</p>
+                    </div>
+                    <span class="portfolio-tag">React + Mapbox</span>
+                </div>
+                <div class="portfolio-content">
+                    <h3 class="portfolio-title">智能地图应用</h3>
+                    <p class="portfolio-desc">基于位置的服务应用，提供地图导航、地点搜索、路线规划和实时交通信息。</p>
+
+                    <div class="portfolio-features">
+                        <h4>主要功能</h4>
+                        <ul class="feature-list">
+                            <li>实时地图渲染</li>
+                            <li>地点搜索与标记</li>
+                            <li>路线规划与导航</li>
+                            <li>交通状况显示</li>
+                            <li>地点收藏夹</li>
+                        </ul>
+                    </div>
+
+                    <div class="portfolio-tech">
+                        <span class="tech-tag-portfolio">React</span>
+                        <span class="tech-tag-portfolio">Mapbox GL</span>
+                        <span class="tech-tag-portfolio">Leaflet</span>
+                        <span class="tech-tag-portfolio">Express</span>
+                        <span class="tech-tag-portfolio">Geolocation API</span>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#" class="portfolio-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="portfolio-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>在线演示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回首页 -->
+        <div class="back-to-home">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回首页</span>
+            </a>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">DEV</span>
+                    <span class="logo-dot"></span>
+                </div>
+                <p class="footer-text">用代码创造价值，用技术连接世界</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-codepen"></i></a>
+                </div>
+                <p class="footer-copyright">© 2023 张明. 保留所有权利.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="script.js"></script>
+    <script>
+        // 作品集页面特定脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            // 项目过滤功能
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新活动按钮
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // 获取过滤条件
+                    const filterValue = this.getAttribute('data-filter');
+
+                    // 过滤项目
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all') {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            const categories = item.getAttribute('data-category').split(' ');
+                            if (categories.includes(filterValue)) {
+                                item.style.display = 'block';
+                                setTimeout(() => {
+                                    item.style.opacity = '1';
+                                    item.style.transform = 'translateY(0)';
+                                }, 50);
+                            } else {
+                                item.style.opacity = '0';
+                                item.style.transform = 'translateY(20px)';
+                                setTimeout(() => {
+                                    item.style.display = 'none';
+                                }, 300);
+                            }
+                        }
+                    });
+                });
+            });
+
+            // 导航栏交互
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.style.backgroundColor = 'rgba(10, 25, 47, 0.9)';
+                    navbar.style.backdropFilter = 'blur(10px)';
+                } else {
+                    navbar.style.backgroundColor = 'transparent';
+                    navbar.style.backdropFilter = 'none';
+                }
+            });
+
+            // 控制台信息
+            console.log('%c🎨 作品集页面加载完成', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+            console.log('%c📁 共展示 ' + portfolioItems.length + ' 个项目', 'color: #64ffda; font-size: 14px;');
+        });
+    </script>
+</body>
+</html>

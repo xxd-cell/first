@@ -47,17 +47,22 @@ function initNavbar() {
   // 平滑滚动
   navLinks.forEach(link => {
     link.addEventListener('click', function(e) {
-      e.preventDefault();
       const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
 
-      const targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        window.scrollTo({
-          top: targetSection.offsetTop - 80,
-          behavior: 'smooth'
-        });
+      // 如果是页面内锚点链接，进行平滑滚动
+      if (targetId.startsWith('#')) {
+        e.preventDefault();
+        if (targetId === '#') return;
+
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          window.scrollTo({
+            top: targetSection.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
       }
+      // 其他链接（如portfolio.html）允许正常跳转
     });
   });
 }
